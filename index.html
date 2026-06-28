@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head><title>Form Validation</title></head>
+<body>
+
+<h1>Form Validation</h1>
+
+<form id="myForm">
+    <input type="text" id="name" placeholder="Name">
+    <input type="text" id="email" placeholder="Email">
+    <input type="number" id="age" placeholder="Age">
+    <button type="submit">Submit</button>
+</form>
+
+<p id="msg"></p>
+
+<script>
+document.getElementById("myForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let age = document.getElementById("age").value;
+    let errors = [];
+
+    if (name.length < 3) errors.push("Name too short");
+    if (!email.includes("@")) errors.push("Invalid email");
+    if (age < 1 || age > 120) errors.push("Invalid age");
+
+    if (errors.length === 0) {
+        document.getElementById("msg").innerText = "Form submitted!";
+    } else {
+        document.getElementById("msg").innerText = errors.join(" | ");
+    }
+});
+</script>
+
+</body>
+</html>
